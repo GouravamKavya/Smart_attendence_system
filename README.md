@@ -28,13 +28,6 @@ A web-based Smart Attendance System built using **Django**, integrating **face r
 
 ---
 
-## 📸 Screenshots
-
-| Feature              | Screenshot |
-|----------------------|------------|
-| Faculty Dashboard    | *Add here* |
-| Student Login        | *Add here* |
-| Attendance Scan Page | *Add here* |
 
 
 ---
@@ -64,5 +57,8 @@ python manage.py runserver
 6.Open in browser
 http://127.0.0.1:8000
 
-
+🙋‍♀️ Maintainer
+Kavya Gouravam
+📧 kavyagouravam@gmail.com
+🌐 GitHub: https://github.com/GouravamKavya
 

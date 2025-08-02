@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Attendance System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f7fa, #fff);
+            font-family: 'Roboto', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding-top:0px; 
+            /* Remove body padding */
+        }
+
+        .navbar {
+            background-color: #004D40;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            font-size: 22px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            color: orange;
+        }
+
+        .logo {
+            margin-top: 30;
+        }
+
+        .logo img {
+            width: 280px;
+            height: auto;
+            margin-top: 90px; /* Align below navbar height */
+        }
+
+        .container {
+            background-color: #ffffff;
+            margin: auto;
+            margin-top: 10px;
+            padding: 40px;
+            width: 600px;
+            border-radius: 20px;
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #00796B;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .btn {
+            display: block;
+            width: 60%;
+            margin: 15px auto;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #00796B;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #004D40;
+        }
+
+        .note {
+            margin-top: 20px;
+            color: #FF5722;
+        }
+
+        .footer {
+            margin-top: 10px;
+            padding: 15px 0;
+            background-color: #e0f2f1;
+            color: #555;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>Sanskrithi School of Engineering - Smart Attendance Portal</h2>
+    </div>
+
+    <!-- Logo just below navbar -->
+    <div class="logo">
+        <img src="{% static 'images/logo.png' %}" alt="College Logo">
+    </div>
+
+    <div class="container">
+        <h1>Welcome to Smart Attendance System</h1>
+        <p>Please choose your action below:</p>
+
+        <a href="/student/login/" class="btn">👨‍🎓 Student Login</a>
+        <a href="/faculty/login/" class="btn">👩‍🏫 Faculty Login</a>
+        <a href="/attendance/register/" class="btn">📝 Student Register</a>
+        <a href="/faculty/register/" class="btn">🧾 Faculty Register</a>
+
+        <p class="note">If not registered, please register first.</p>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 Sanskrithi School of Engineering. All rights reserved.
+    </div>
+
+</body>
+</html>

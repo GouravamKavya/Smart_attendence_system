@@ -1,0 +1,21 @@
+<div style="text-align: center; margin-top: 80px; font-family: 'Roboto', sans-serif;">
+    <h2 style="color: #2E7D32; background-color: #E8F5E9; padding: 15px 25px; border-radius: 10px; display: inline-block;">
+        {{ message }}
+    </h2>
+
+    <br><br>
+
+    <a href="/" style="padding: 12px 24px; background-color: #00796B; color: white; font-size: 16px; text-decoration: none; border-radius: 8px; display: inline-block; transition: background 0.3s;">
+        🔙 Go to Dashboard
+    </a>
+</div>
+
+
+<script>
+  document.querySelector('a').addEventListener('mouseover', function() {
+    this.style.backgroundColor = '#004D40';
+  });
+  document.querySelector('a').addEventListener('mouseout', function() {
+    this.style.backgroundColor = '#00796B';
+  });
+</script>

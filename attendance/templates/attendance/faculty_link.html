@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Attendance Link</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 450px;
+            margin: auto;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .btn {
+            background-color: #00796B;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #004D40;
+        }
+        .link-box {
+            margin-top: 20px;
+            word-wrap: break-word;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Generate Attendance Link</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Generate Link</button>
+        </form>
+
+        <!-- {% if link %}
+            <div class="link-box">
+                ✅ Share this link with students:<br><br>
+                <strong><a href="{{ link }}">{{ link }}</a></strong>
+            </div>
+        {% endif %} -->
+        {% if link_url %}
+            <p>✅ Link Generated:</p>
+            <a href="{{ link_url }}" target="_blank">{{ link_url }}</a>
+        {% endif %}
+
+    </div>
+</body>
+</html>

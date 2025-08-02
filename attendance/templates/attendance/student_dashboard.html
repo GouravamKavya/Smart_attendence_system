@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <meta http-equiv="refresh" content="30">  <!-- Auto-refresh every 30 seconds -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #ffffff);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .header {
+            background-color: #004D40;
+            color: white;
+            padding: 15px 0;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .dashboard {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            color: #00796B;
+        }
+
+        p {
+            font-size: 16px;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .active-box {
+            background: #E0F2F1;
+            padding: 20px;
+            border: 2px solid #00796B;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .active-box h3 {
+            margin-top: 0;
+            color: #004D40;
+        }
+
+        a.attendance-link {
+            display: inline-block;
+            margin-top: 15px;
+            background-color: #00796B;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        a.attendance-link:hover {
+            background-color: #004D40;
+        }
+
+        .note {
+            color: red;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 20px auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.logout-btn {
+    display: inline-block;
+    margin: 10px 0 20px;
+    background-color: #d32f2f;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background-color: #b71c1c;
+}
+
+
+
+        .footer {
+            margin-top: 60px;
+            font-size: 14px;
+            color: #777;
+            padding-bottom: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        Sanskrithi School of Engineering - Student Dashboard
+    </div>
+
+    <div class="dashboard">
+        <h2>Welcome, {{ student.name }}</h2>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+        <hr>
+        {% if student.photo %}
+    <img src="{{ student.photo.url }}" alt="Profile Picture" class="profile-img">
+{% endif %}
+
+
+        {% if active_link %}
+            <div class="active-box">
+                <h3>📢 Active Attendance Link</h3>
+                <p><strong>Subject:</strong> {{ active_link.subject.name }}</p>
+                <p><strong>Date:</strong> {{ active_link.date }}</p>
+                <p><strong>Period:</strong> {{ active_link.period }}</p>
+                <a href="{% url 'scan_link' active_link.link %}" class="attendance-link">📸 Mark Attendance</a>
+            </div>
+            <hr>
+{% endif %}
+        <button onclick="toggleSummary()">📊 View Attendance Summary</button>
+        <!-- Attendance Summary Section -->
+        <div id="summarySection">
+            <h2 style="margin-top: 30px;">📋 Attendance Summary</h2>
+            {% if attendance_summary %}
+                {% for record in attendance_summary %}
+                    <div class="summary-card">
+                        <div style="background: #f1f8e9; border-left: 5px solid #558b2f; padding: 10px 15px; margin-bottom: 10px; border-radius: 8px; text-align: left;">
+                <p style="margin: 0;"><strong>{{ record.subject }}</strong></p>
+                <p style="margin: 0;">✅ Present: {{ record.present }} / {{ record.total }}</p>
+                <p style="margin: 0;">📈 Attendance: {{ record.percentage }}%</p>
+
+                {% if record.percentage < 75 %}
+                    <p style="color: red; font-weight: bold;">⚠️ Low attendance in {{ record.subject }}!</p>
+                {% endif %}
+            
+                        <!-- <p><strong>Subject:</strong> {{ record.subject }}</p>
+                        <p>✅ Present: {{ record.present }} / {{ record.total }}</p>
+                        <p>📈 Attendance: {{ record.percentage }}%</p>
+                        {% if record.percentage < 75 %}
+                            <p class="low-attendance">⚠️ Low attendance in {{ record.subject }}!</p>
+                        {% endif %} -->
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No attendance records available yet.</p>
+            {% endif %}
+        </div>
+         
+<!-- </div> -->
+
+     <!-- <a href="{% url 'student_logout' %}" class="logout-btn">🚪 Logout</a>    -->
+
+</div>
+     <a href="{% url 'student_logout' %}" class="logout-btn">🚪 Logout</a>  
+     
+        
+
+    <div class="footer">
+        &copy; 2025 Sanskrithi School of Engineering. All rights reserved.
+    </div>
+
+    <script>
+        function toggleSummary() {
+            const section = document.getElementById('summarySection');
+            if (section.style.display === 'none') {
+                section.style.display = 'block';
+            } else {
+                section.style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>
